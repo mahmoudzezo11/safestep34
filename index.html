@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safestep Mega Core | محمود عبد العزيز</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="auth-gate">
+    <div class="auth-card">
+        <h2 style="color: var(--accent);">SAFESTEP CORE</h2>
+        <p>بوابة محمود عبد العزيز الطبية</p>
+        <input type="password" id="pass" placeholder="كلمة المرور">
+        <button onclick="checkAuth()" class="btn-login">دخول النظام</button>
+    </div>
+</div>
+
+<div id="main-app">
+    <div class="app-container">
+        <aside class="sidebar">
+            <h3 class="logo">SAFESTEP.IO</h3>
+            
+            <span class="sidebar-label">الأدوات الذكية</span>
+            <div class="nav-btn active" onclick="showTab('dash', event)">🏠 لوحة التحكم</div>
+            <div class="nav-btn" onclick="showTab('scan', event)">🔬 ماسح الأشعة الذكي</div>
+            
+            <span class="sidebar-label">خدمات الـ GPS</span>
+            <button onclick="findNearby('hospital')" class="nav-btn btn-txt-red">🏥 أقرب مستشفى</button>
+            <button onclick="findNearby('pharmacy')" class="nav-btn btn-txt-green">💊 أقرب صيدلية</button>
+            
+            <span class="sidebar-label">مصادر خارجية</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" class="nav-btn">📖 أبحاث PubMed</a>
+            <a href="https://www.who.int/ar" target="_blank" class="nav-btn">🌐 منظمة الصحة</a>
+            
+            <div class="creator-tag">
+                تطوير المبدع<br><strong>محمود عبد العزيز</strong>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="dash" class="section-tab active">
+                <h1>أهلاً يا بطل، إليك تقرير اليوم ⚡</h1>
+                <div class="grid-layout">
+                    <div class="tool-card border-emergency">
+                        <h3>🚨 خدمات الطوارئ (GPS)</h3>
+                        <p>اضغط للوصول الفوري لأقرب رعاية طبية لموقعك الحالي.</p>
+                        <div class="flex-gap">
+                            <button class="btn-action btn-emergency" onclick="findNearby('hospital')">بحث عن مستشفى</button>
+                            <button class="btn-action btn-pharmacy" onclick="findNearby('pharmacy')">بحث عن صيدلية</button>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <a href="https://www.healthline.com/nutrition" target="_blank" class="link-icon">🔗</a>
+                        <h3>🥗 التقرير الغذائي العلمي</h3>
+                        <p>النظام الغني بمضادات الأكسدة يقلل الالتهاب بنسبة 30%.</p>
+                        <button class="btn-action">النظام المقترح</button>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>📊 إحصائيات النشاط</h3>
+                        <canvas id="hubChart" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="scan" class="section-tab">
+                <h1>🔬 ماسح الأشعة المعتمد علمياً</h1>
+                <div class="tool-card scan-container">
+                    <video id="video-feed" autoplay playsinline></video>
+                    <button class="btn-action" onclick="runScan()">بدء المسح الرقمي</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
